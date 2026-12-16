@@ -823,7 +823,7 @@ body.modal-open{overflow:hidden}
   <label class="volwrap" id="sfxVolWrap" title="音效音量 85%"><input type="range" id="sfxVol" min="0" max="100" value="85" aria-label="音效音量"></label>
   <button class="toolbtn on" id="bgmBtn" title="背景音樂開／關" aria-label="背景音樂開／關" aria-pressed="true">♪ 音樂</button>
   <label class="volwrap" title="背景音樂音量"><span aria-hidden="true">♪</span><input type="range" id="bgmVol" min="0" max="100" value="55" aria-label="背景音樂音量"></label>
-  <button class="toolbtn" id="updateBtn" title="更新說明（v1.0.1）" aria-label="更新說明，版本 v1.0.1"><img class="pix" data-icon="star" alt=""> 更新說明</button>
+  <button class="toolbtn" id="updateBtn" title="更新說明（v1.0.2）" aria-label="更新說明，版本 v1.0.2"><img class="pix" data-icon="star" alt=""> 更新說明</button>
   <button class="toolbtn" id="helpBtn" aria-label="玩法說明"><img class="pix" data-icon="sparkle" alt=""> 玩法</button>
   <button class="toolbtn" id="fsBtn" title="全螢幕遊玩" aria-label="全螢幕">⛶ <span id="fsTxt">全螢幕</span></button>
  </div>
@@ -840,7 +840,7 @@ body.modal-open{overflow:hidden}
     <div class="waveflash" id="waveFlash"></div>
     <div class="jackpotflash" id="jackpotFlash"><span><img class="pix" data-icon="star" alt=""> JACKPOT <img class="pix" data-icon="star" alt=""></span></div>
     <div class="banner" id="banner">
-     <h2>賽喵喵之拉霸防衛戰<span class="en">SaiMiaoMiao: Lucky Slot Defense · v1.0.1</span></h2>
+     <h2>賽喵喵之拉霸防衛戰<span class="en">SaiMiaoMiao: Lucky Slot Defense · v1.0.2</span></h2>
      <p>拉動拉霸、連線召喚勇者，守住水晶核心！三個相同單位自動合成升星，弱者還能被強者吞噬進化。打完波次得精華，到商店買道具強化全隊。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p>
      <button class="bigbtn" id="startBtn">出戰！</button>
      <p class="hint">拉桿或空白鍵 = 拉霸　·　只有連成一線才召喚 2 名，連線不返金　·　第一次必連線　·　三線以上大獎召喚傳說虹光龍</p>
@@ -858,7 +858,7 @@ body.modal-open{overflow:hidden}
    <div class="cabtop">
     <img class="skull" data-icon="skull" alt="">
     <div class="t">賽喵喵之拉霸防衛戰</div><div class="s">SaiMiaoMiao: Lucky Slot Defense</div>
-    <button class="vercapsule" id="cabUpdateBtn" title="查看更新說明" aria-label="版本 v1.0.1，查看更新說明"><span class="vnum">v1.0.1</span><span aria-hidden="true">·</span>更新說明</button></div>
+    <button class="vercapsule" id="cabUpdateBtn" title="查看更新說明" aria-label="版本 v1.0.2，查看更新說明"><span class="vnum">v1.0.2</span><span aria-hidden="true">·</span>更新說明</button></div>
    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="cabcounters" aria-hidden="true"><span class="cc-ess" id="cabEssence"></span><span class="cc-gold" id="cabGold"></span><span id="cabSpins"></span></div>
    <div class="lockbar" id="lockBar" role="status"><span class="locktxt" id="lockTxt"></span><button id="lockPickBtn" style="display:none">選擇職業</button><button id="lockCancel">取消退款</button></div>
@@ -887,7 +887,7 @@ body.modal-open{overflow:hidden}
    <div class="log" id="log" aria-live="polite"></div>
   </aside>
  </div>
- <p class="foot">作者：賽喵喵 · 賽喵喵之拉霸防衛戰（SaiMiaoMiao: Lucky Slot Defense）<span class="vtag">v1.0.1</span> — 原創致敬作品：玩法靈感來自拉霸 × 自動戰鬥防禦類型，美術、名稱與數值皆為原創。</p>
+ <p class="foot">作者：賽喵喵 · 賽喵喵之拉霸防衛戰（SaiMiaoMiao: Lucky Slot Defense）<span class="vtag">v1.0.2</span> — 原創致敬作品：玩法靈感來自拉霸 × 自動戰鬥防禦類型，美術、名稱與數值皆為原創。</p>
 </div>
 
 <!-- 手機直式底部操作列：拉霸永遠在拇指範圍，戰場吸頂同時可見 -->
@@ -904,16 +904,23 @@ body.modal-open{overflow:hidden}
  <button class="update-x" id="updateClose" aria-label="關閉更新說明">✕</button>
  <h2 id="updateTitle">更新說明</h2>
  <p class="sub">賽喵喵之拉霸防衛戰<br>SaiMiaoMiao: Lucky Slot Defense</p>
- <div class="update-ver"><span class="capsule">2026-12-16 · v1.0.1</span><span class="tag">最新版本</span></div>
+ <div class="update-ver"><span class="capsule">2026-12-16 · v1.0.2</span><span class="tag">最新版本</span></div>
  <ul class="update-list">
-  <li><b>正式改名</b>：《賽喵喵之拉霸防衛戰》（SaiMiaoMiao: Lucky Slot Defense），作者署名保留。</li>
-  <li><b>每波換場景＋場景音樂</b>：草原、森林、沙漠、雪地、沼澤、夜晚城堡、火山、櫻花原野輪替，Boss 波血月魔王城；每個場景有專屬背景音樂，開場改為輕柔緩慢的暖色音樂。</li>
-  <li><b>人物怪物縮小</b>：守軍、怪物、拉霸格人物與商店／核心卡圖示都縮小留白，戰場塞得下更多單位、不壅擠（守軍上限 16 名）。</li>
-  <li><b>後排攻擊修復</b>：後排近戰會繞過隊友包抄、跨步出手，遠程會推進到射程內開火，守軍不再卡在洞口或射程外發呆；移動時武器貼手跟著身體起伏，不再抖動。</li>
-  <li><b>視窗自適應＋手機模式</b>：桌機、平板、手機橫直向都填滿不溢出；手機直式戰場吸頂＋底部拉霸操作列，觸控按鈕加大，支援全螢幕。</li>
-  <li><b>音效音量可調</b>：音效有獨立滑桿，預設 85% 更大聲，與音樂分開控制，放開滑桿會試聽一聲。</li>
+  <li><b>手機橫式版面修正</b>：左邊是小一點的拉霸機台、右邊是大一點的戰鬥畫面，戰場看得更清楚。</li>
+  <li><b>橫式拉霸只顯示圖示</b>：手機橫式時拉霸格拿掉職業名稱文字，人物放大置中，一眼看清是哪個職業。</li>
+  <li><b>手機直式頂部紫色</b>：最上面狀態列固定為原本的深紫色，往上滑、戰場吸頂時也不會變成淡藍色。</li>
+  <li><b>商店新增指定職業卷</b>：單格卷精華 2、雙格卷精華 4，商店常駐販售。買後選一個職業、點拉霸格鎖定，下一次拉霸鎖定格必出該職業；拉霸前可取消並全額退精華。</li>
  </ul>
  <div class="update-history" id="updateHistory" hidden>
+  <div class="update-ver old"><span class="capsule">2026-12-16 · v1.0.1</span></div>
+  <ul class="update-list">
+   <li><b>正式改名</b>：《賽喵喵之拉霸防衛戰》（SaiMiaoMiao: Lucky Slot Defense），作者署名保留。</li>
+   <li><b>每波換場景＋場景音樂</b>：草原、森林、沙漠、雪地、沼澤、夜晚城堡、火山、櫻花原野輪替，Boss 波血月魔王城；每個場景有專屬背景音樂，開場改為輕柔緩慢的暖色音樂。</li>
+   <li><b>人物怪物縮小</b>：守軍、怪物、拉霸格人物與商店／核心卡圖示都縮小留白，戰場塞得下更多單位、不壅擠（守軍上限 16 名）。</li>
+   <li><b>後排攻擊修復</b>：後排近戰會繞過隊友包抄、跨步出手，遠程會推進到射程內開火，守軍不再卡在洞口或射程外發呆；移動時武器貼手跟著身體起伏，不再抖動。</li>
+   <li><b>視窗自適應＋手機模式</b>：桌機、平板、手機橫直向都填滿不溢出；手機直式戰場吸頂＋底部拉霸操作列，觸控按鈕加大，支援全螢幕。</li>
+   <li><b>音效音量可調</b>：音效有獨立滑桿，預設 85% 更大聲，與音樂分開控制，放開滑桿會試聽一聲。</li>
+  </ul>
   <div class="update-ver old"><span class="capsule">v1.0.0 · 首發版</span></div>
   <ul class="update-list">
    <li><b>拉霸連線召喚</b>：3x3 拉霸只有連成一線才召喚 2 名，連線不返金、第一次必連線，三線以上 JACKPOT 召喚傳說虹光龍。</li>
@@ -935,7 +942,7 @@ body.modal-open{overflow:hidden}
 </div></div>
 
 <div class="modal" id="helpModal"><div class="sheet">
- <h2>賽喵喵之拉霸防衛戰</h2><p class="sub">SaiMiaoMiao: Lucky Slot Defense · v1.0.1 · 玩法說明 — 運氣決定上限，策略決定下限。作者：賽喵喵</p>
+ <h2>賽喵喵之拉霸防衛戰</h2><p class="sub">SaiMiaoMiao: Lucky Slot Defense · v1.0.2 · 玩法說明 — 運氣決定上限，策略決定下限。作者：賽喵喵</p>
  <div class="helpbody">
   <ul>
    <li><b>拉霸召喚</b>：花金幣轉 3x3 拉霸，拉霸只花錢、連線不返金，金幣靠擊殺怪物與過關獲得。只有連成一線才算：橫、直、斜任一條線三個相同圖案，召喚 2 名該職業；沒連線照樣扣完整費用、不退費、不召喚，只累積保底。開局第一次拉霸必出連線，之後連續 9 次沒連線，下一次必出連線。</li>
@@ -2437,7 +2444,7 @@ function restart(){
  $("log").innerHTML="";reelEls.forEach(c=>c.classList.remove("win"));
  S.grid=["warrior","archer","mage","knight","dragon","assassin","cleric","cannon","warrior"];paintReels();
  const b=$("banner");b.style.display="flex";b.classList.remove("over");
- b.innerHTML="<h2>賽喵喵之拉霸防衛戰<span class='en'>SaiMiaoMiao: Lucky Slot Defense · v1.0.1</span></h2><p>拉動拉霸、連線召喚勇者，守住水晶核心！打完波次得精華，可到商店買道具。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p><button class='bigbtn' id='startBtn'>出戰！</button>";
+ b.innerHTML="<h2>賽喵喵之拉霸防衛戰<span class='en'>SaiMiaoMiao: Lucky Slot Defense · v1.0.2</span></h2><p>拉動拉霸、連線召喚勇者，守住水晶核心！打完波次得精華，可到商店買道具。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p><button class='bigbtn' id='startBtn'>出戰！</button>";
  $("startBtn").onclick=startBattle;
  syncBgm();paintSfx(); /* 音樂/音效靜音與音量設定不隨重開重置 */
  log(ic("star")+" 新的一局開始，你有金幣 60，第一次拉霸必連線；之後只有連成一線才召喚，連線不返金，金幣靠打怪與過關賺。","gold");paintAll();
@@ -4016,7 +4023,7 @@ $("sfxVol").addEventListener("change",()=>{if(!SFX.muted&&SFX.volume>0)sfx.coin(
 paintSfx();
 $("helpBtn").onclick=()=>$("helpModal").classList.add("show");
 $("helpClose").onclick=()=>$("helpModal").classList.remove("show");
-/* 更新說明 v1.0.1：開場自動顯示（HTML 預設 .show），關閉後由 HUD 按鈕或機台版本膠囊重開 */
+/* 更新說明 v1.0.2：開場自動顯示（HTML 預設 .show），關閉後由 HUD 按鈕或機台版本膠囊重開 */
 const openUpdate=()=>$("updateModal").classList.add("show");
 const closeUpdate=()=>$("updateModal").classList.remove("show");
 $("updateBtn").onclick=openUpdate;
