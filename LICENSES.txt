@@ -1,0 +1,13 @@
+賽喵喵之拉霸防衛戰 (SaiMiaoMiao: Lucky Slot Defense)
+作者：賽喵喵
+
+- 本遊戲程式與美術為原創作品：守軍、怪物、進化造型、商店道具、
+  核心圖示、場景道具與特效皆為原創像素圖，未複製任何其他遊戲
+  （包括 Slotbound）的素材、名稱、logo 或介面。
+- 部分原創像素資產經 SpriteFusion Pixel Snapper 處理（格線吸附與
+  色盤量化）。SpriteFusion Pixel Snapper 以 MIT License 授權：
+  https://github.com/Hugo-Dz/spritefusion-pixel-snapper
+  線上版：https://www.spritefusion.com/pixel-snapper
+- 背景音樂與音效為程式即時合成的原創 chiptune，未使用外部音檔。
+- 字型由 Google Fonts 載入（Noto Serif TC / Noto Sans TC，SIL OFL 授權），
+  離線時自動退回系統字型。
