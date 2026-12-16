@@ -77,7 +77,7 @@ img.spr{image-rendering:pixelated;image-rendering:crisp-edges}
 /* battlefield */
 .battlewrap{position:relative;border-radius:12px;overflow:hidden;border:3px solid #17102a;
  box-shadow:inset 0 0 0 3px var(--parch2),0 6px 18px rgba(0,0,0,.45)}
-canvas#field{display:block;width:100%;aspect-ratio:16/9;background:#a8dcf5}
+canvas#field{display:block;width:100%;aspect-ratio:16/9;background:#2b173d}
 .banner{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
  background:linear-gradient(180deg,rgba(243,229,195,.97),rgba(230,210,164,.97));color:#3a2812;
  border:3px solid var(--brown);border-radius:14px;padding:12px 16px;
@@ -372,6 +372,10 @@ img.skull{object-fit:contain;image-rendering:pixelated}
    - safe-area、dvh、觸控目標 ≥44px、遊玩中防雙擊縮放/橡皮筋捲動。
    ============================================================ */
 html{-webkit-text-size-adjust:100%;background-color:#2b173d}
+/* iOS Safari 會取樣頁面頂端元素顏色染狀態列：固定深紫頂欄永遠擋在狀態列後，
+   捲動時吸頂戰場的天空色不碰頂邊，狀態列維持原本紫色 */
+#topTint{position:fixed;top:0;left:0;right:0;z-index:45;pointer-events:none;
+ height:env(safe-area-inset-top,0px);background:#2b173d}
 html,body{overscroll-behavior:none;background-color:#2b173d}
 body{min-height:100vh;min-height:100dvh;touch-action:manipulation;
  padding:8px calc(8px + env(safe-area-inset-right,0px))
@@ -527,9 +531,10 @@ body.modal-open{overflow:hidden}
 /* ---- 手機直式：戰場吸頂 + 底部操作列 + 緊湊 HUD ---- */
 @media (orientation:portrait) and (max-width:700px){
  html{background-color:#2b173d}
- body{padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px))
+ #topTint{height:calc(env(safe-area-inset-top,0px) + 18px)}
+ body{padding:calc(10px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px))
   calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
-  calc(6px + env(safe-area-inset-left,0px));background-color:#2b173d}
+  calc(6px + env(safe-area-inset-left,0px));background:#2b173d}
  .wrap{padding:8px;border-radius:14px;gap:8px}
  .hud{gap:5px;padding:6px}
  /* 統計獨立一列（spacer 當換行），工具列、滑桿列各一列，不互相擠壓 */
@@ -559,7 +564,7 @@ body.modal-open{overflow:hidden}
   border:2px solid var(--brass);box-shadow:0 3px 0 rgba(0,0,0,.45)}
  #rotateClose{flex:none;width:44px;min-height:44px;border-radius:11px;font-weight:900;
   color:var(--dim);background:rgba(18,10,28,.65);border:2px solid rgba(201,151,63,.5)}
- .battlewrap{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:20;
+ .battlewrap{position:sticky;top:calc(18px + env(safe-area-inset-top,0px));z-index:20;background:#2b173d;
   box-shadow:inset 0 0 0 4px #e6d2a4,inset 0 0 0 7px #8a6420,0 12px 26px rgba(0,0,0,.55)}
  .banner h2{font-size:clamp(18px,5.6vw,23px);white-space:normal}
  .cabinet{padding:12px 12px 14px}
@@ -751,9 +756,57 @@ body.modal-open{overflow:hidden}
  .banner.over p{display:block}
  .banner h2{font-size:16px}
 }
+
+/* ===== 指定職業卷・單格／雙格（商店常駐消耗品） ===== */
+.scrollshop{margin-bottom:14px}
+.scrollshop h3{margin:0 0 4px;font-size:15px;color:var(--parch);letter-spacing:.08em}
+.scrollshop .scrollnote{margin:0 0 9px;color:var(--dim);font-size:12.5px;line-height:1.55}
+.scrollgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.scrollgrid{grid-template-columns:1fr}}
+.scrollcard{border-color:#7a3cff;box-shadow:0 5px 0 rgba(58,40,18,.6),0 0 16px rgba(122,60,255,.4)}
+.scrollcard .rar{background:#7a3cff}
+.scrollactive{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+ margin-top:9px;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:800;color:#f0dcff;
+ background:rgba(46,20,66,.8);border:1.5px solid rgba(201,138,255,.6)}
+.lockbar{display:none;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;
+ padding:8px 10px;border-radius:11px;font-size:13px;font-weight:900;line-height:1.45;color:#ffe9ff;
+ background:linear-gradient(180deg,rgba(122,60,255,.92),rgba(78,36,96,.95));
+ border:2px solid #c98aff;box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 16px rgba(122,60,255,.55)}
+.lockbar.show{display:flex}
+.lockbar .locktxt{flex:1;min-width:0}
+.lockbar button{flex:none;min-height:44px;border-radius:9px;padding:0 13px;font-weight:900;font-size:13px;
+ color:#432a00;background:linear-gradient(180deg,#ffd970,var(--gold2));border:2px solid #7a4a00;
+ box-shadow:0 3px 0 #7a4a00}
+.lockbar button:active{transform:translateY(2px);box-shadow:0 1px 0 #7a4a00}
+.lockbar #lockCancel{color:#ffe9ff;background:linear-gradient(180deg,#4a3566,#33224a);
+ border-color:var(--brass2);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.cell.lockpick{cursor:pointer}
+.cell.lockpick:not(.locked):hover,.cell.lockpick:focus-visible{
+ box-shadow:0 0 0 3px #c98aff,0 0 18px rgba(122,60,255,.8),inset 0 -10px 14px rgba(160,110,40,.35)}
+.cell.locked{border-color:#7a3cff;background:linear-gradient(180deg,#f3e2ff,#d9b8ff 60%,#b07aff);
+ box-shadow:0 0 0 3px #7a3cff,0 0 22px rgba(122,60,255,.9),inset 0 6px 10px rgba(255,255,255,.8);z-index:1}
+.cell .locktag{position:absolute;top:4px;left:4px;z-index:4;display:none;padding:1px 7px;border-radius:99px;
+ font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#fff;background:#7a3cff;
+ border:1.5px solid #e0b0ff;box-shadow:0 2px 4px rgba(0,0,0,.45)}
+.cell.locked .locktag{display:block}
+.lockchoices{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.lockchoices .choice img.spr{width:60px;height:60px}
+.lockactions{display:flex;justify-content:center;margin-top:14px}
+@media(orientation:portrait) and (max-width:700px){
+ .lockchoices{grid-template-columns:1fr 1fr}
+ .lockchoices .choice{padding:10px 6px}
+ .lockchoices .choice img.spr{width:52px;height:52px}
+ .lockbar{font-size:12.5px}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:600px){
+ .lockbar{padding:5px 8px;font-size:11.5px;margin-bottom:6px}
+ .lockbar button{min-height:44px;padding:0 9px;font-size:12px}
+ .cell .locktag{font-size:9px;padding:0 5px;top:3px;left:3px}
+}
 </style>
 </head>
 <body>
+<div id="topTint" aria-hidden="true"></div>
 <div class="wrap">
  <div class="hud">
   <div class="stat"><span class="hic coin"><img class="pix" data-icon="coin" alt=""></span><div><small>金幣</small><b class="gold" id="hGold">0</b></div></div>
@@ -808,6 +861,7 @@ body.modal-open{overflow:hidden}
     <button class="vercapsule" id="cabUpdateBtn" title="查看更新說明" aria-label="版本 v1.0.1，查看更新說明"><span class="vnum">v1.0.1</span><span aria-hidden="true">·</span>更新說明</button></div>
    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="cabcounters" aria-hidden="true"><span class="cc-ess" id="cabEssence"></span><span class="cc-gold" id="cabGold"></span><span id="cabSpins"></span></div>
+   <div class="lockbar" id="lockBar" role="status"><span class="locktxt" id="lockTxt"></span><button id="lockPickBtn" style="display:none">選擇職業</button><button id="lockCancel">取消退款</button></div>
    <div class="reels" id="reels"></div>
    <div class="reelmarks" aria-hidden="true"><span class="tri"></span><span class="tri"></span><span class="tri"></span></div>
    <div class="spinrow">
@@ -892,6 +946,7 @@ body.modal-open{overflow:hidden}
    <li><b>吞噬</b>：點選一名守軍，按「吞噬最弱者」，吃掉場上最弱的同伴，永久提升攻擊與生命。沒有廢單位，只有養分。</li>
    <li><b>隨機詞綴</b>：每次召喚隨機獲得詞綴（疾風、巨力、吸血、暴擊…），同職業也能養出不同流派。</li>
    <li><b>羈絆與核心</b>：湊齊同定位人數觸發羈絆加成；每過 3 波可選一個核心強化全隊，組出你的流派。</li>
+   <li><b>指定職業卷</b>：商店常駐販售的消耗品，不佔道具欄。單格卷精華 2、雙格卷精華 4；購買後選一個職業，再點拉霸格鎖定 1 格或 2 格，下一次拉霸鎖定格必出該職業、其餘格隨機，連線與召喚規則不變（仍要連成一線才召喚）。拉霸前可隨時取消並全額退精華，拉霸一開始就消耗；同時只能持有一張。</li>
    <li><b>精華商店</b>：打完一波獲得精華（一般波次 1 點、每 4 波的審判波次 4 點、Boss 波次 6 點）。商店在波次之間購買，一次賣 3 件道具、每 2 波換一批，可花精華重抽（第一次 2 點，之後每次再貴 1 點）。最多帶 6 件，買到重複的會升級（普通最高 3 級、非普通 2 級、稀有與傳說 1 級），賣掉退回一半精華。</li>
    <li><b>操作</b>：空白鍵拉霸、P 暫停。守軍上限 16 名，滿員時新召喚的單位無法加入、也不換成金幣（傳說單位會擠掉最弱者）；拉霸前可先合成、吞噬或出售騰出位置。</li>
    <li><b>背景音樂</b>：原創 chiptune 循環，第一次點按或按鍵後開始播放。開場／標題是溫柔緩慢的暖色音樂（慢板、柔和正弦旋律、無鼓點、音量較低），商店平靜，戰鬥曲跟著每波場地換——草原明亮、森林木管、沙漠異國音階、雪地鈴聲、沼澤低沉、夜晚城堡神秘、火山激烈、櫻花原野柔和，Boss 波魔王城最壓迫，切換時淡入淡出。上方「♪ 音樂」可靜音、旁邊滑桿調音量，與音效開關分開控制，重開一局也會記住你的設定。</li>
@@ -913,8 +968,22 @@ body.modal-open{overflow:hidden}
   </span>
   <span class="note" id="shopNote"></span>
  </div>
+ <div class="scrollshop">
+  <h3><img class="pix" data-icon="target" alt=""> 指定職業卷（消耗品 · 常駐販售）</h3>
+  <p class="scrollnote">購買後先選職業，再點拉霸格鎖定；下一次拉霸鎖定格必出該職業，其餘格隨機，連線規則不變。拉霸前可隨時取消、全額退精華；不佔道具欄，同時只能持有一張。</p>
+  <div class="scrollgrid" id="scrollGrid"></div>
+  <div id="scrollActive"></div>
+ </div>
+ <div class="shopowned" style="margin-top:0"><h3><img class="pix" data-icon="shield" alt=""> 強化道具（每 2 波換一批）</h3></div>
  <div class="shopgrid" id="shopGrid"></div>
  <div class="shopowned"><h3 id="ownedTitle"><img class="pix" data-icon="shield" alt=""> 已持有道具</h3><div id="shopOwned"></div></div>
+</div></div>
+
+<div class="modal" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="sheet">
+ <h2 id="lockTitle"><img class="pix" data-icon="target" alt=""> 指定職業卷</h2>
+ <p class="sub" id="lockSub">選擇要鎖定的職業</p>
+ <div class="choices lockchoices" id="lockChoices"></div>
+ <div class="lockactions"><button class="actbtn warn" id="lockModalCancel">取消並退回精華</button></div>
 </div></div>
 
 <script>
@@ -987,6 +1056,16 @@ const ITEMS=[
  {id:"hourglass",name:"時之沙漏",rarity:"legendary",price:11,desc:()=>"全隊攻速 +20%，敵人移動速度 -20%"}
 ];
 const itemDef=id=>ITEMS.find(i=>i.id===id);
+/* 指定職業卷：常駐消耗品，不進隨機貨架、不佔道具欄。
+   單格 2 精華＝普通道具價、雙格 4 精華＝非普通道具價，
+   對齊現有經濟（開局精華 2、一般波 +1、審判波 +4、Boss 波 +6）。 */
+const LOCK_SCROLLS=[
+ {id:"lock1",count:1,cost:2,name:"指定職業卷・單格",
+  desc:"下一次拉霸鎖定 1 格為指定職業，其餘 8 格隨機。"},
+ {id:"lock2",count:2,cost:4,name:"指定職業卷・雙格",
+  desc:"下一次拉霸鎖定 2 格為指定職業，其餘 7 格隨機，湊線機會大增。"}
+];
+const lockScrollDef=id=>LOCK_SCROLLS.find(d=>d.id===id);
 function itemLv(id){return (typeof S!=="undefined"&&S.items&&S.items[id])||0}
 const MAXITEMS=6;
 const ENEMIES={
@@ -1013,7 +1092,7 @@ function resetState(){
  S={gold:60,essence:2,wave:0,crystal:100,crystalMax:100,kills:0,spins:0,pity:0,bet:1,auto:false,
   speed:1,paused:false,phase:"prep",units:[],enemies:[],projs:[],eprojs:[],rings:[],slashes:[],parts:[],floats:[],
   cores:{},items:{},invested:{},shopStock:[],rerolls:0,shopOpen:false,trial:false,phoenixUsed:false,trapT:0,
-  selected:null,spawnQ:[],spawnT:0,countdown:0,spinning:false,choiceOpen:false,
+  selected:null,spawnQ:[],spawnT:0,countdown:0,spinning:false,choiceOpen:false,lockScroll:null,spinLocks:null,
   choiceQueue:[],autoT:0,time:0,shake:0,grid:Array(9).fill("warrior"),uid:1,over:false};
 }
 resetState();
@@ -2059,12 +2138,31 @@ document.querySelectorAll("[data-icon]").forEach(el=>{el.src=iconURL(el.dataset.
 /* ============ 拉霸 ============ */
 const reelEls=[];
 (function buildReels(){const r=$("reels");for(let i=0;i<9;i++){const c=document.createElement("div");c.className="cell";
- c.innerHTML='<span class="badge"><img class="pix" alt=""></span><img class="spr" alt=""><span class="n"></span>';r.appendChild(c);reelEls.push(c)}
+ c.innerHTML='<span class="locktag">鎖定</span><span class="badge"><img class="pix" alt=""></span><img class="spr" alt=""><span class="n"></span>';
+ c.onclick=()=>toggleLockCell(i);
+ c.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&S.lockScroll&&S.lockScroll.type){e.preventDefault();toggleLockCell(i)}};
+ r.appendChild(c);reelEls.push(c)}
  S.grid=["warrior","archer","mage","knight","dragon","assassin","cleric","cannon","warrior"];paintReels()})();
-function paintReels(){S.grid.forEach((t,i)=>{const c=reelEls[i];const img=c.querySelector("img.spr");
+/* 鎖定格在拉霸前就預覽指定職業；轉動中鎖定格不隨機跳動 */
+function lockedTypeAt(i){
+ if(S.spinLocks&&S.spinLocks.cells.includes(i))return S.spinLocks.type;
+ if(S.lockScroll&&S.lockScroll.type&&S.lockScroll.cells.includes(i))return S.lockScroll.type;
+ return null;
+}
+function paintReels(){S.grid.forEach((gt,i)=>{const c=reelEls[i];const img=c.querySelector("img.spr");
+ const lt=lockedTypeAt(i),t=lt||gt;
  if(img.dataset.t!==t){img.src=spriteURL(t);img.dataset.t=t;img.alt=TYPES[t].name;
   c.querySelector(".badge img").src=iconURL(TYPES[t].icon)}
- c.querySelector(".n").textContent=TYPES[t].name})}
+ c.querySelector(".n").textContent=TYPES[t].name;
+ const pickable=!!(S.lockScroll&&S.lockScroll.type&&!S.spinning);
+ c.classList.toggle("locked",!!lt);
+ c.classList.toggle("lockpick",pickable);
+ c.tabIndex=pickable?0:-1;
+ if(pickable){c.setAttribute("role","button");
+  c.setAttribute("aria-label","第 "+(i+1)+" 格"+(lt?"，已鎖定 "+TYPES[t].name+"，點按取消":"，點按鎖定為 "+TYPES[S.lockScroll.type].name));
+  c.setAttribute("aria-pressed",lt?"true":"false")}
+ else{c.removeAttribute("role");c.removeAttribute("aria-label");c.removeAttribute("aria-pressed")}
+})}
 function rollSymbol(){
  const luck=core("luck");
  let total=0;const ws={};
@@ -2076,21 +2174,41 @@ function rollSymbol(){
 }
 function spin(){
  if(S.spinning||S.choiceOpen||S.shopOpen||S.over)return;
+ if($("lockModal").classList.contains("show"))return;
+ /* 指定卷未設定完成（未選職業／格子未選滿）不拉霸、不消耗，先完成或取消退款 */
+ if(S.lockScroll&&(!S.lockScroll.type||S.lockScroll.cells.length<S.lockScroll.count)){
+  S.auto=false;paintAuto();tone(220,.15,"square",.07);
+  if(!S.lockScroll.type){log(ic("target")+" 指定職業卷還沒選職業，選好或取消退款後再拉霸（未消耗）。","bad");openLockTypePicker()}
+  else{log(ic("target")+" 指定職業卷還差 "+(S.lockScroll.count-S.lockScroll.cells.length)+" 格，請點拉霸格鎖定，或取消退款（未消耗）。","bad");
+   $("reels").scrollIntoView({block:"center",behavior:"smooth"})}
+  return}
  const cost=spinCost();
- if(S.gold<cost){log(ic("coin")+" 金幣不足！擊殺怪物或提前迎戰賺取金幣。","bad");tone(180,.2,"square",.08);S.auto=false;paintAuto();return}
+ if(S.gold<cost){log(ic("coin")+" 金幣不足！擊殺怪物或提前迎戰賺取金幣。"+(S.lockScroll?"指定職業卷保留，未消耗。":""),"bad");tone(180,.2,"square",.08);S.auto=false;paintAuto();return}
  S.gold-=cost;S.spins++;S.spinning=true;audio();
+ /* 拉霸一開始就消耗指定卷；鎖定內容轉存 spinLocks 供轉動動畫與結算使用 */
+ const lock=S.lockScroll?{type:S.lockScroll.type,cells:S.lockScroll.cells.slice(),count:S.lockScroll.count}:null;
+ if(lock){S.spinLocks=lock;S.lockScroll=null;
+  log(ic("target")+" 指定職業卷生效："+lock.cells.length+" 格鎖定 "+ic(TYPES[lock.type].icon)+" "+TYPES[lock.type].name+"，其餘隨機。","gold")}
  const lv=$("leverBtn");if(lv){lv.classList.add("pulled");setTimeout(()=>lv.classList.remove("pulled"),340)}
  reelEls.forEach(c=>c.classList.remove("win"));
  const final=Array.from({length:9},rollSymbol);
+ if(lock)lock.cells.forEach(i=>final[i]=lock.type); /* 鎖定格必出指定職業，其餘 7/8 格隨機 */
  // 保底：開局第一次拉霸必連線；之後連續 9 次沒連線 → 下一次強制一條線
- if(S.spins===1||S.pity>=9){const t=pick(Object.keys(TYPES).filter(k=>k!=="dragon"));const L=pick(LINES);
-  L.forEach(i=>final[i]=t)}
+ if(S.spins===1||S.pity>=9){
+  if(lock){/* 保底線走鎖定格、職業＝指定職業，不覆蓋鎖定；雙格同線時優先那條線 */
+   const L=LINES.find(l=>lock.cells.every(i=>l.includes(i)))
+    ||pick(LINES.filter(l=>l.includes(lock.cells[0])));
+   L.forEach(i=>final[i]=lock.type)}
+  else{const t=pick(Object.keys(TYPES).filter(k=>k!=="dragon"));const L=pick(LINES);
+   L.forEach(i=>final[i]=t)}}
  const settleAt=[420,760,1100]; // 依欄停下
  const done=[false,false,false];
- reelEls.forEach(c=>c.classList.add("spinning"));
+ reelEls.forEach((c,i)=>{if(!lock||!lock.cells.includes(i))c.classList.add("spinning")});
  const iv=setInterval(()=>{
   for(let col=0;col<3;col++){if(done[col])continue;
-   for(let row=0;row<3;row++){const i=row*3+col;S.grid[i]=rollSymbol()}}
+   for(let row=0;row<3;row++){const i=row*3+col;
+    if(lock&&lock.cells.includes(i))continue; /* 鎖定格轉動中不跳動 */
+    S.grid[i]=rollSymbol()}}
   paintReels();sfx.tick();
  },70);
  settleAt.forEach((ms,col)=>setTimeout(()=>{
@@ -2102,7 +2220,7 @@ function spin(){
  paintHud();
 }
 function resolveSpin(grid){
- S.spinning=false;
+ S.spinning=false;S.spinLocks=null;paintReels();paintLockBar();
  const winLines=LINES.filter(L=>grid[L[0]]===grid[L[1]]&&grid[L[1]]===grid[L[2]]);
  // 只有連成一線才算；JACKPOT 只認三線以上
  const isJackpot=winLines.length>=3;
@@ -2308,13 +2426,13 @@ function waveCleared(){
 }
 function gameOver(){
  S.over=true;S.phase="over";S.auto=false;paintAuto();sfx.hurt();
- S.shopOpen=false;$("shopModal").classList.remove("show");
+ S.shopOpen=false;$("shopModal").classList.remove("show");$("lockModal").classList.remove("show");
  const b=$("banner");b.style.display="flex";b.classList.add("over");
  b.innerHTML="<h2>"+ic("crystal")+" 水晶碎裂…</h2><p>你守到了第 <b style='color:#9e4a00'>"+S.wave+"</b> 波，擊殺 "+S.kills+" 名敵人，拉霸 "+S.spins+" 次。運氣與策略，下次再戰！</p><button class='bigbtn' id='againBtn'>再來一局</button>";
  $("againBtn").onclick=restart;syncBgm();
 }
 function restart(){
- resetState();rollStock(); /* 音效/音樂靜音與音量在 S 之外，重開不重置 */
+ resetState();rollStock();$("lockModal").classList.remove("show"); /* 音效/音樂靜音與音量在 S 之外，重開不重置 */
  $("shopBtn").classList.remove("pulse");
  $("log").innerHTML="";reelEls.forEach(c=>c.classList.remove("win"));
  S.grid=["warrior","archer","mage","knight","dragon","assassin","cleric","cannon","warrior"];paintReels();
@@ -3613,7 +3731,7 @@ function paintHud(){
  $("wavePips").innerHTML='<span class="theme">'+themeForWave(S.wave).name+"</span>"+
   [cur-1,cur,cur+1,cur+2].filter(w=>w>=1).map(w=>
   '<span class="'+(w===cur?"cur":"")+(w%5===0?" boss":"")+'">'+(w%5===0?ic("crown","sm"):"")+w+"</span>").join("");
- paintEarly();
+ paintEarly();paintLockBar();
 }
 function paintEarly(){
  const b=$("earlyBtn");
@@ -3712,7 +3830,30 @@ function openShop(){
  paintShop();$("shopModal").classList.add("show");
 }
 function closeShop(){S.shopOpen=false;$("shopModal").classList.remove("show");paintHud();syncBgm()}
+function paintScrollShop(){
+ const active=S.lockScroll;
+ $("scrollGrid").innerHTML=LOCK_SCROLLS.map(d=>{
+  let btn,dis="";
+  if(active){btn="已持有一張使用中";dis="disabled"}
+  else if(!shopPhaseOk()){btn="波次之間購買 "+ic("essence","sm")+d.cost;dis="disabled"}
+  else if(S.essence<d.cost){btn="精華不足 "+ic("essence","sm")+d.cost;dis="disabled"}
+  else btn="購買 "+ic("essence","sm")+d.cost;
+  return '<div class="shopcard scrollcard"><span class="rar">消耗品 · 常駐</span>'+
+   '<span class="icwrap">'+ic("target","lg")+'</span><b>'+d.name+'</b>'+
+   '<span class="lv">鎖定 '+d.count+' 格 · 下一次拉霸生效</span>'+
+   '<span class="desc">'+d.desc+'購買後選職業、點格鎖定；拉霸前可取消全額退款。</span>'+
+   '<button class="buybtn" data-lockbuy="'+d.id+'" '+dis+'>'+btn+'</button></div>';
+ }).join("");
+ $("scrollGrid").querySelectorAll("[data-lockbuy]").forEach(b=>b.onclick=()=>buyLockScroll(b.dataset.lockbuy));
+ $("scrollActive").innerHTML=active
+  ?'<div class="scrollactive"><span>'+ic("target","sm")+" 使用中："+lockScrollDef(active.id).name+
+   (active.type?"（"+TYPES[active.type].name+"，已鎖 "+active.cells.length+" / "+active.count+" 格）":"（尚未選職業）")+
+   '</span><button class="sellbtn" id="scrollCancelBtn">取消並退回精華 '+active.cost+'</button></div>'
+  :"";
+ const cb=$("scrollCancelBtn");if(cb)cb.onclick=()=>cancelLockScroll();
+}
 function paintShop(){
+ paintScrollShop();
  $("shopEssence").textContent=S.essence;
  const ownedCount=Object.keys(S.items).length;
  const nextRefresh=(Math.floor(S.wave/2)+1)*2;
@@ -3782,6 +3923,81 @@ function rerollShop(){
  log(ic("reroll")+" 商店重抽（精華 "+cost+"），下一抽精華 "+(2+S.rerolls));
  sfx.tick();paintHud();paintShop();
 }
+
+/* ============ 指定職業卷・單格／雙格 ============ */
+function buyLockScroll(id){
+ const d=lockScrollDef(id);
+ if(!d||S.lockScroll||S.spinning||S.over||!shopPhaseOk()||S.essence<d.cost)return;
+ S.essence-=d.cost;
+ S.lockScroll={id:d.id,count:d.count,cost:d.cost,type:null,cells:[]};
+ if(S.auto){S.auto=false;paintAuto()} /* 避免自動拉霸在設定途中把卷用掉 */
+ log(ic("target")+" 購買 "+d.name+"（精華 "+d.cost+"），選擇要鎖定的職業。","gold");
+ sfx.coin();closeShop();paintAll();openLockTypePicker();
+}
+function openLockTypePicker(){
+ const lk=S.lockScroll;if(!lk)return;
+ $("lockTitle").innerHTML=ic("target")+" "+lockScrollDef(lk.id).name;
+ $("lockSub").textContent="選擇要鎖定的職業：下一次拉霸有 "+lk.count+" 格必出該職業，其餘格隨機。";
+ $("lockModalCancel").textContent="取消並退回精華 "+lk.cost;
+ const box=$("lockChoices");box.innerHTML="";
+ Object.keys(TYPES).filter(k=>k!=="dragon").forEach(k=>{
+  const t=TYPES[k],btn=document.createElement("button");btn.className="choice";
+  btn.innerHTML='<img class="spr" src="'+spriteURL(k)+'" alt=""><b>'+t.name+'</b><span>'+t.desc+'</span>';
+  btn.onclick=()=>chooseLockType(k);
+  box.appendChild(btn)});
+ $("lockModal").classList.add("show");
+}
+function chooseLockType(type){
+ const lk=S.lockScroll;if(!lk||!TYPES[type]||type==="dragon")return;
+ lk.type=type;lk.cells=[];
+ $("lockModal").classList.remove("show");
+ log(ic("target")+" 已指定 "+ic(TYPES[type].icon)+" "+TYPES[type].name+"，點拉霸格鎖定 "+lk.count+" 格（再點已鎖格可取消）。","gold");
+ sfx.summon();paintReels();paintLockBar();
+ /* 手機直式機台在戰場下方：捲到拉霸格讓玩家直接點選 */
+ setTimeout(()=>$("reels").scrollIntoView({block:"center",behavior:"smooth"}),60);
+}
+function toggleLockCell(i){
+ const lk=S.lockScroll;
+ if(!lk||!lk.type||S.spinning||S.shopOpen||S.choiceOpen||S.over)return;
+ if($("lockModal").classList.contains("show"))return;
+ const at=lk.cells.indexOf(i);
+ if(at>=0)lk.cells.splice(at,1);
+ else if(lk.cells.length>=lk.count){
+  tone(220,.15,"square",.07);
+  log(ic("target")+" 已選滿 "+lk.count+" 格，先點已鎖定的格子取消，再改選其他格。","bad");
+  return;
+ }
+ else{lk.cells.push(i);lk.cells.sort((a,b)=>a-b)}
+ sfx.tick();paintReels();paintLockBar();
+ if(lk.cells.length===lk.count)
+  log(ic("target")+" 鎖定完成："+lk.count+" 格 "+TYPES[lk.type].name+"。拉霸即生效，拉霸前可取消退款。","good");
+}
+function cancelLockScroll(){
+ const lk=S.lockScroll;if(!lk||S.spinning)return;
+ S.essence+=lk.cost;S.lockScroll=null;
+ $("lockModal").classList.remove("show");
+ log(ic("target")+" 已取消 "+lockScrollDef(lk.id).name+"，退回精華 "+lk.cost+"（現有精華 "+S.essence+"）。");
+ sfx.coin();paintReels();paintAll();
+ if(S.shopOpen)paintShop();
+}
+function paintLockBar(){
+ const bar=$("lockBar");if(!bar)return;
+ const lk=S.lockScroll;
+ bar.classList.toggle("show",!!lk);
+ if(!lk)return;
+ const name=lockScrollDef(lk.id).name;
+ $("lockTxt").innerHTML=!lk.type
+  ?ic("target","sm")+" "+name+"：尚未選職業"
+  :lk.cells.length<lk.count
+   ?ic("target","sm")+" "+name+"・"+TYPES[lk.type].name+"：點拉霸格鎖定（"+lk.cells.length+" / "+lk.count+"）"
+   :ic("target","sm")+" "+name+"・"+TYPES[lk.type].name+" 已鎖定 "+lk.count+" 格，拉霸即生效";
+ $("lockPickBtn").style.display=lk.type?"none":"";
+ $("lockCancel").textContent="取消退款 "+lk.cost;
+}
+$("lockCancel").onclick=cancelLockScroll;
+$("lockModalCancel").onclick=cancelLockScroll;
+$("lockPickBtn").onclick=openLockTypePicker;
+$("lockModal").addEventListener("click",e=>{if(e.target===$("lockModal"))$("lockModal").classList.remove("show")});
 
 /* ============ 操作 ============ */
 $("spinBtn").onclick=()=>{audio();spin()};
@@ -3900,8 +4116,8 @@ $("leverBtn").addEventListener("touchmove",e=>e.preventDefault(),{passive:false}
 })();
 
 document.addEventListener("keydown",e=>{
- if(e.code==="Space"){e.preventDefault();if(!S.choiceOpen&&!S.shopOpen&&!$("updateModal").classList.contains("show"))spin()}
- if(e.key==="Escape"){if(S.shopOpen)closeShop();$("helpModal").classList.remove("show");$("updateModal").classList.remove("show")}
+ if(e.code==="Space"){e.preventDefault();if(!S.choiceOpen&&!S.shopOpen&&!$("lockModal").classList.contains("show")&&!$("updateModal").classList.contains("show"))spin()}
+ if(e.key==="Escape"){$("lockModal").classList.remove("show");if(S.shopOpen)closeShop();$("helpModal").classList.remove("show");$("updateModal").classList.remove("show")}
  if(e.key==="p"||e.key==="P")$("pauseBtn").click();
 });
 
