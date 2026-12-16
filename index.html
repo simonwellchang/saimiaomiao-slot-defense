@@ -671,6 +671,79 @@ body.modal-open{overflow:hidden}
  .sheet.update-sheet{padding:18px 14px}
  .update-actions .bigbtn,.update-more{flex:1 1 40%;padding:11px 8px}
 }
+
+/* ============================================================
+   手機／平板橫式修正（2026-12-16 使用者回報）
+   病因：寬度 <940px 時舊規則 .cabinet{order:1} 把機台推到右欄，
+   戰場被塞進左邊 292px 窄欄、開場橫幅裁切出戰鈕。
+   橫式一律：左窄機台（約三成）＋右大戰場（約七成），
+   拉霸格依視窗高度縮放，拉霸鈕不用捲動就看得到；
+   羈絆／守軍在戰場下方捲動查看（戰場不吸頂、不遮住它們）。
+   ============================================================ */
+@media (orientation:landscape) and (min-width:600px){
+ .grid>.cabinet{order:0}
+ .grid>.card{order:1}
+}
+/* 小平板橫式（寬 600–1023、高 >600）：機台維持約三分之一 */
+@media (orientation:landscape) and (min-width:600px) and (max-width:1023px) and (min-height:601px){
+ .grid{grid-template-columns:clamp(280px,34%,350px) minmax(0,1fr)}
+}
+/* 手機橫式（矮視窗） */
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px){
+ .hud{padding:3px 6px}
+ /* 欄寬用容器百分比：扣除瀏海安全區後仍是左三成、右七成 */
+ .grid{grid-template-columns:clamp(228px,32%,300px) minmax(0,1fr);gap:8px}
+ .card{padding:6px}
+ /* 戰場填滿右欄寬度，但高度不超過可視區（扣安全區）；不吸頂，往下捲看得到羈絆／守軍 */
+ .battlewrap{position:relative;top:auto;
+  width:min(100%,calc((100vh - 100px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))*16/9));
+  width:min(100%,calc((100dvh - 100px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))*16/9))}
+ /* 開場橫幅改底部細條：標題＋一句話＋出戰鈕，不遮戰場、不裁切 */
+ .banner{left:8px;right:8px;bottom:8px;max-width:none;flex-wrap:nowrap;
+  align-items:center;gap:10px;padding:7px 10px}
+ .banner h2{font-size:17px;letter-spacing:.04em;flex:none}
+ .banner h2 .en{display:none}
+ .banner p{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .banner .bigbtn{flex:none;font-size:16px;padding:8px 20px;min-height:44px}
+ /* 結算橫幅保留完整戰績文字，允許換行 */
+ .banner.over{flex-wrap:wrap}
+ .banner.over p{white-space:normal;overflow:visible;text-overflow:clip;min-width:150px}
+ .synrow{gap:5px;margin-top:6px}
+ .syn{font-size:10.5px;padding:2px 7px;white-space:nowrap}
+ /* 機台：標題與版本膠囊緊湊堆疊，拉霸格依高度縮放，
+    標題＋拉霸格＋拉霸鈕在矮視窗內一次看完 */
+ .cabscroll{padding:6px 10px 8px}
+ .cabtop{margin-bottom:2px}
+ .cabtop .t{font-size:17px;letter-spacing:.1em}
+ .vercapsule{margin-top:3px;min-height:28px;padding:2px 10px;font-size:11px}
+ .reelmarks{display:none}
+ .reels{max-width:min(196px,100%,calc((100vh - 212px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))*.84));
+  max-width:min(196px,100%,calc((100dvh - 212px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))*.84))}
+ .cell .badge{width:20px;height:20px;top:3px;right:3px;border-radius:6px}
+ .cell .badge img.pix{width:14px;height:14px}
+ .cell img.spr{margin-top:5px}
+ .spinrow{margin-top:7px}
+ #spinBtn{min-height:48px;font-size:18px;padding:8px 6px}
+ .betbtn{min-height:48px}
+ .subrow button{min-height:44px}
+ /* 更新說明彈窗：矮視窗內縮小字級，操作鈕吸底不用捲到底 */
+ .sheet.update-sheet{padding:14px 18px}
+ .update-sheet h2{font-size:21px}
+ .update-sheet .sub{margin-bottom:4px;font-size:12px;line-height:1.45}
+ .update-ver{margin:8px 0 6px}
+ .update-list{font-size:12.5px;line-height:1.55}
+ .update-list li{padding:3px 0 3px 20px}
+ .update-list li::before{top:11px}
+ .update-actions{position:sticky;bottom:-14px;margin-top:12px;padding:10px 0 4px;
+  background:linear-gradient(180deg,rgba(22,34,74,0),#1a1c42 38%)}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:780px){
+ /* 窄橫式戰場較窄：開場橫幅只留標題＋出戰鈕（結算文字保留） */
+ .banner p{display:none}
+ .banner.over p{display:block}
+ .banner h2{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -2229,7 +2302,7 @@ function waveCleared(){
 function gameOver(){
  S.over=true;S.phase="over";S.auto=false;paintAuto();sfx.hurt();
  S.shopOpen=false;$("shopModal").classList.remove("show");
- const b=$("banner");b.style.display="flex";
+ const b=$("banner");b.style.display="flex";b.classList.add("over");
  b.innerHTML="<h2>"+ic("crystal")+" 水晶碎裂…</h2><p>你守到了第 <b style='color:#9e4a00'>"+S.wave+"</b> 波，擊殺 "+S.kills+" 名敵人，拉霸 "+S.spins+" 次。運氣與策略，下次再戰！</p><button class='bigbtn' id='againBtn'>再來一局</button>";
  $("againBtn").onclick=restart;syncBgm();
 }
@@ -2238,7 +2311,7 @@ function restart(){
  $("shopBtn").classList.remove("pulse");
  $("log").innerHTML="";reelEls.forEach(c=>c.classList.remove("win"));
  S.grid=["warrior","archer","mage","knight","dragon","assassin","cleric","cannon","warrior"];paintReels();
- const b=$("banner");b.style.display="flex";
+ const b=$("banner");b.style.display="flex";b.classList.remove("over");
  b.innerHTML="<h2>賽喵喵之拉霸防衛戰<span class='en'>SaiMiaoMiao: Lucky Slot Defense · v1.0.1</span></h2><p>拉動拉霸、連線召喚勇者，守住水晶核心！打完波次得精華，可到商店買道具。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p><button class='bigbtn' id='startBtn'>出戰！</button>";
  $("startBtn").onclick=startBattle;
  syncBgm();paintSfx(); /* 音樂/音效靜音與音量設定不隨重開重置 */
