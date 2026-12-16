@@ -1,6 +1,6 @@
 # 賽喵喵之拉霸防衛戰
 
-**SaiMiaoMiao: Lucky Slot Defense**
+**SaiMiaoMiao: Lucky Slot Defense** — v1.0.1
 
 3×3 拉霸召喚守軍、抵擋一波波怪物的網頁防衛遊戲。作者：賽喵喵。
 
@@ -15,7 +15,7 @@
 ## 上傳到 GitHub
 
 1. 在 GitHub 建立新的 repository（例如 `saimiao-slot-defense`）。
-2. 把本資料夾內所有檔案（`index.html`、`assets/`、`render.yaml`、`README.md`、`LICENSES.txt`）上傳到 repository 根目錄。
+2. 把本資料夾內所有檔案（`index.html`、`favicon.ico` 與各尺寸 favicon 圖示、`assets/`、`render.yaml`、`README.md`、`LICENSES.txt`）上傳到 repository 根目錄。
    - 網頁上傳：repo 頁面 **Add file → Upload files**，把檔案和 `assets` 資料夾一起拖進去，Commit。
    - 或用 git：`git init && git add . && git commit -m "SaiMiaoMiao Lucky Slot Defense" && git branch -M main && git remote add origin <你的 repo 網址> && git push -u origin main`
 3. 之後更新遊戲：覆蓋 `index.html`（有新素材時連 `assets/` 一起覆蓋）再 Commit 即可。

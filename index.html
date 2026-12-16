@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/x-icon;base64,AAABAAMAEBAAAAAAIAC+AAAANgAAACAgAAAAACAACwEAAPQAAAAwMAAAAAAgADkBAAD/AQAAiVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhUlEQVR4nGP0UnX9z0ABYKJEM1UMYEEXePLrGU7FMmxS+A148usZw8UHV3AaoK+gg2EICzEaYQCmBtkgFBfoK+hgKMYnzsBA7UBEN11fQYfh4oMreL3HxMAACV1kZ+IyEGYockDCvYDLEHyaUQxAN0RfQQeFjQswoucFihISLkX4wMBnJgBenS3l3swlNAAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAgAAAAIAgGAAAAc3p69AAAANJJREFUeJztlk0KwyAQhSel5BAhCzfZCZ6im95e8AAuxEO4aVeGqR3xJy0TiN9Kooxv3tPg9NweL2Dkxrn5EDAEAADcaxa54LuKr/NSXHNeB3DX2pqu4krIfZxzgxTggu/eFINrKCFJEewRfAhwwf+s+xRtzV4/K4CD4jXEBymSc6hlbYTdAXYBxQhq7dbWdB1edgcm6kX0j6vY9CNa5wWUkF8242/pfDqmbgTFOSPAHIkjZzuG3YGiAOo85PJuyT5SjADgqi8iTE0nvbA7MAQMAW8HI04iHCFcyQAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAwAAAAMAgGAAAAVwL5hwAAAQBJREFUeJztmDEOwjAMRVtUcQjEwNINiVOwcHskDtABcQgWmCwZK7IS18X6rd/WVEnz/e3USn8br58OmF30BuaSAqJJAdGkgGhSQDSDdeLz/fLcR3fcH0zztuOAjPh9erhu5HI6/zzXOgLvALwANYV42ninjESuz1NKS6d1OkCRXzrqGvzb5EbJiXU6oCGPO06tYx5rEPAOpIBo4AU0F7G1UPk8z+MZ3oFeu5n7Zysh2UwrAS9ALWJuHVlaSqXSOznGU0IbawXeAbWISyzVqWodpwa8A80/MopQbU7X1Mcc4B2AF9BcxETezDlhvhu1RswbeAdSQDQpIJoUEE0KiOYLZkdaA6jyrLcAAAAASUVORK5CYII=" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA0klEQVR4nO2WTQrDIBCFJ6XkECELN9kJnqKb3l7wAC7EQ7hpV4apHfEnLROI30qijG/e0+D03B4vYOTGufkQMAQAANxrFrngu4qv81Jcc14HcNfamq7iSsh9nHODFOCC794Ug2soIUkR7BF8CHDB/6z7FG3NXj8rgIPiNcQHKZJzqGVthN0BdgHFCGrt1tZ0HV52BybqRfSPq9j0I1rnBZSQXzbjb+l8OqZuBMU5I8AciSNnO4bdgaIA6jzk8m7JPlKMAOCqLyJMTSe9sDswBAwBbwcjTiIcIVzJAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhUlEQVR4nGP0UnX9z0ABYKJEM1UMYEEXePLrGU7FMmxS+A148usZw8UHV3AaoK+gg2EICzEaYQCmBtkgFBfoK+hgKMYnzsBA7UBEN11fQYfh4oMreL3HxMAACV1kZ+IyEGYockDCvYDLEHyaUQxAN0RfQQeFjQswoucFihISLkX4wMBnJgBenS3l3swlNAAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAC7ElEQVR4nO3dMW4UQRBAUYwQh0AEJM6QOIUT394SB3CAOASJOQBJLWq7e/zfO8Ds7K6+OijVzN3j/cPLB4j6uPsGYCcBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBI+7T7Bt7Crz+/d9/CJX39/GX3Lbw6JwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpx06CV05vn55/LrtWyY9v35dd69SpshOANAGQJgDSBECaAEgTAGkCIE0ApG0ZhE2GXIZX+638DyZDtR3DMicAaQIgTQCkCYA0AZAmANIEQJoASBMAaUsnwdM1RlPensl/Pl3BXDkxdgKQJgDSBECaAEgTAGkCIE0ApAmANAGQduzDcadWPsB16tRJtt/idk4A0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRA2uVXIk9dyVu9njj5nqf+FidzApAmANIEQJoASBMAaQIgTQCkCYA0AZB293j/8PLWHzp5naqp5vsymYyvfP3plBOANAGQJgDSBECaAEgTAGkCIE0ApG1ZiZwMPKYrhSsHZis/c/X9T6638lq3XO/KnACkCYA0AZAmANIEQJoASBMAaQIgTQCkbVmJXMl65es5dY1xJScAaQIgTQCkCYA0AZAmANIEQJoASBMAaZd/TeqO/eJT93Pt+t7OCUCaAEgTAGkCIE0ApAmANAGQJgDSLr8SOTFZm+RfV193nHACkCYA0gRAmgBIEwBpAiBNAKQJgDQBkHb5lciJwkST/+MEIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDS/gK/HFsj/KglfgAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAJpElEQVR4nO3YsW0iURRA0fEKTRGIgMQZElU4cfdIFECAKILEm6+cWPLMX+ae08B73xqjq/f2+f7xNQEAKX9GLwAArE8AAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCdqMXYPvuz8foFeClHOb96BUIcAEAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgKDd6AX43v35GL3Cr7ncrqNXgJdyPp5Gr/CrDvN+9Ap8wwUAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQbvRC7yi+/Ox+IzL7br4DOD/tLX///PxtPiMw7xffMbWuAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQNBu9AK/6f58rDLncruuMgdgC9b4zTwfT4vPmKZpOsz7VeaswQUAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIJ2oxdgrPPxNHqFl3O5XUevwDd8yz/nW25zAQCAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEG70Qsw1uV2Hb0C3zgfT6NX+FVrfGe+ZfgZFwAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACHr7fP/4Gr3Eq7k/H4vPuNyui88AWMP5eFp8xmHeLz5ja1wAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAELQbvcArOsz7xWecj6fFZ0zTNF1u11XmrGFLf7MtvWWa1nmPt8DPuAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQNDb5/vH1+glGOf+fCw+43K7Lj4DtuR8PK0y5zDvV5nD/8kFAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCdqMXYKzDvF98xvl4WnzGNE3T5XZdZc4a79nSW6Zpnfds6S2wBhcAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABL19vn98jV6Cbbs/H6NXgJdymPejVyDABQAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAgnajF2D7DvN+9AoA/MMFAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIOgvLKRdo33EG3QAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACsUlEQVR4nO3dsU0DQRBAUYwQRSACEmdIVEFC90gUQIAogsR0gFZifd77fq+A8x18beDR+A5vx9fTDUTcXvoGYCZBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUu4ufQPn8vXzfelbWNrj/cOlb+EsnNCkCJoUQZMiaFIETYqgSRE0KYImZbnByqyByPvnx5TrVL08PU+5zmoDGic0KYImRdCkCJoUQZMiaFIETYqgSdl0sDIyNDEQ2casv/PIgGbL4YsTmhRBkyJoUgRNiqBJETQpgiZF0KRMG6wYmlynkf/plsMXJzQpgiZF0KQImhRBkyJoUgRNiqBJWe6nwEbM+hmrEasNg6752Uc4oUkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEnZ5cbKapsUs7ZIRp5rtWdfjROaFEGTImhSBE2KoEkRNCmCJkXQpBzejq+nrT7Me1h6vLwezkjQpAiaFEGTImhSBE2KoEkRNCmbbqyMfME+8kX9rOHLrM+qXmePnNCkCJoUQZMiaFIETYqgSRE0KYImZdONlVlsvvzfapsmszihSRE0KYImRdCkCJoUQZMiaFIETcou37Gy5eZL9TpVTmhSBE2KoEkRNCmCJkXQpAiaFEGTssuNlREjWy3XbI/bKCOc0KQImhRBkyJoUgRNiqBJETQpgiZllxsrI6qDA/7mhCZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImpRfuatbC4wHEncAAAAASUVORK5CYII=">
+<meta name="theme-color" content="#4a2545">
 <title>賽喵喵之拉霸防衛戰</title>
 <meta name="description" content="賽喵喵之拉霸防衛戰（SaiMiaoMiao: Lucky Slot Defense）— 拉霸連線召喚勇者、自動戰鬥守住水晶核心的原創像素防衛遊戲，作者：賽喵喵。">
 <meta name="author" content="賽喵喵">
@@ -600,6 +606,71 @@ body.modal-open{overflow:hidden}
  .wavepips span.cur{font-size:12px;padding:0 6px}
  .cabcounters span{font-size:12.5px}
 }
+
+/* ===== 版本號 + 更新說明（手機遊戲式公告面板） ===== */
+.vercapsule{display:inline-flex;align-items:center;gap:6px;margin-top:7px;min-height:30px;
+ padding:3px 13px;border-radius:99px;border:2px solid var(--gold);
+ background:linear-gradient(180deg,#ffd970,var(--gold2));color:#432a00;
+ font-size:12.5px;font-weight:900;letter-spacing:.06em;
+ box-shadow:0 3px 0 #7a4a00,0 6px 14px rgba(0,0,0,.4)}
+.vercapsule:active{transform:translateY(2px);box-shadow:0 1px 0 #7a4a00}
+.vercapsule .vnum{font-variant-numeric:tabular-nums}
+#updateBtn{border-color:var(--gold);color:#ffe9a3}
+.sheet.update-sheet{position:relative;max-width:600px;border-color:var(--gold);border-radius:22px;
+ background:linear-gradient(180deg,#1d2f5e,#16224a 55%,#1c1738);
+ box-shadow:0 12px 0 rgba(0,0,0,.4),0 34px 70px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,201,77,.35),inset 0 2px 0 rgba(255,233,163,.35)}
+.update-sheet h2{color:#ffe9a3}
+.update-sheet .sub{color:#b9c6ee}
+.update-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+ border:2px solid rgba(255,201,77,.7);background:rgba(10,16,40,.75);color:#ffe9a3;
+ font-size:19px;font-weight:900;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.update-x:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.update-ver{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.update-ver .capsule{display:inline-block;padding:4px 16px;border-radius:99px;
+ background:linear-gradient(180deg,#ffd970,var(--gold2));color:#432a00;border:2px solid #7a4a00;
+ font-weight:900;font-size:14.5px;letter-spacing:.05em;box-shadow:0 3px 0 #7a4a00;
+ font-variant-numeric:tabular-nums}
+.update-ver .tag{font-size:12px;font-weight:800;color:#8ff5a8;border:1.5px solid rgba(110,232,110,.55);
+ padding:2px 10px;border-radius:99px}
+.update-ver.old .capsule{background:linear-gradient(180deg,#4a3566,#33224a);color:#e8c9ff;
+ border-color:rgba(201,151,63,.6);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.update-list{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.7;color:#eef1ff}
+.update-list li{position:relative;padding:5px 0 5px 22px;border-bottom:1px dashed rgba(185,198,238,.22)}
+.update-list li:last-child{border-bottom:none}
+.update-list li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;
+ border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffe9a3,#f4b83e 65%,#c9821e);
+ box-shadow:0 0 8px rgba(255,200,60,.8)}
+.update-list b{color:var(--gold)}
+.update-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.update-more{background:rgba(10,16,40,.7);border:2px solid rgba(255,201,77,.65);color:#ffe9a3;
+ border-radius:13px;font-size:15px;font-weight:800;padding:11px 22px;min-height:48px;
+ box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.update-more:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.update-history{margin-top:6px}
+.update-history[hidden]{display:none}
+.foot .vtag{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+/* HUD 多一顆更新說明：桌面收窄滑桿與按鈕內距，維持一列 */
+@media (min-width:1024px) and (max-width:1560px){
+ .hud{gap:4px}
+ .stat{padding:1px 7px 1px 3px}
+ .hpbar{width:84px}
+ .volwrap{padding:0 5px}
+ .volwrap input[type=range]{width:44px}
+ .hud .toolbtn{padding:0 7px;font-size:12.5px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px){
+ #updateBtn{font-size:0;padding:0 11px}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:900px){
+ #updateBtn{display:none} /* 窄橫式改用機台標題下的版本膠囊重開 */
+}
+@media (orientation:portrait) and (max-width:700px){
+ #updateBtn{order:21;flex:none;width:48px;font-size:0;padding:0 6px}
+ .volwrap{flex:1.2 1 24%}
+ .update-list{font-size:13.5px;line-height:1.65}
+ .sheet.update-sheet{padding:18px 14px}
+ .update-actions .bigbtn,.update-more{flex:1 1 40%;padding:11px 8px}
+}
 </style>
 </head>
 <body>
@@ -619,6 +690,7 @@ body.modal-open{overflow:hidden}
   <label class="volwrap" id="sfxVolWrap" title="音效音量 85%"><input type="range" id="sfxVol" min="0" max="100" value="85" aria-label="音效音量"></label>
   <button class="toolbtn on" id="bgmBtn" title="背景音樂開／關" aria-label="背景音樂開／關" aria-pressed="true">♪ 音樂</button>
   <label class="volwrap" title="背景音樂音量"><span aria-hidden="true">♪</span><input type="range" id="bgmVol" min="0" max="100" value="55" aria-label="背景音樂音量"></label>
+  <button class="toolbtn" id="updateBtn" title="更新說明（v1.0.1）" aria-label="更新說明，版本 v1.0.1"><img class="pix" data-icon="star" alt=""> 更新說明</button>
   <button class="toolbtn" id="helpBtn" aria-label="玩法說明"><img class="pix" data-icon="sparkle" alt=""> 玩法</button>
   <button class="toolbtn" id="fsBtn" title="全螢幕遊玩" aria-label="全螢幕">⛶ <span id="fsTxt">全螢幕</span></button>
  </div>
@@ -635,7 +707,7 @@ body.modal-open{overflow:hidden}
     <div class="waveflash" id="waveFlash"></div>
     <div class="jackpotflash" id="jackpotFlash"><span><img class="pix" data-icon="star" alt=""> JACKPOT <img class="pix" data-icon="star" alt=""></span></div>
     <div class="banner" id="banner">
-     <h2>賽喵喵之拉霸防衛戰<span class="en">SaiMiaoMiao: Lucky Slot Defense</span></h2>
+     <h2>賽喵喵之拉霸防衛戰<span class="en">SaiMiaoMiao: Lucky Slot Defense · v1.0.1</span></h2>
      <p>拉動拉霸、連線召喚勇者，守住水晶核心！三個相同單位自動合成升星，弱者還能被強者吞噬進化。打完波次得精華，到商店買道具強化全隊。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p>
      <button class="bigbtn" id="startBtn">出戰！</button>
      <p class="hint">拉桿或空白鍵 = 拉霸　·　只有連成一線才召喚 2 名，連線不返金　·　第一次必連線　·　三線以上大獎召喚傳說虹光龍</p>
@@ -652,7 +724,8 @@ body.modal-open{overflow:hidden}
    <button class="lever" id="leverBtn" aria-label="拉下拉桿" title="拉下拉桿！"><span class="track"></span><span class="arm"></span><span class="base"></span><span class="knob"></span></button>
    <div class="cabtop">
     <img class="skull" data-icon="skull" alt="">
-    <div class="t">賽喵喵之拉霸防衛戰</div><div class="s">SaiMiaoMiao: Lucky Slot Defense</div></div>
+    <div class="t">賽喵喵之拉霸防衛戰</div><div class="s">SaiMiaoMiao: Lucky Slot Defense</div>
+    <button class="vercapsule" id="cabUpdateBtn" title="查看更新說明" aria-label="版本 v1.0.1，查看更新說明"><span class="vnum">v1.0.1</span><span aria-hidden="true">·</span>更新說明</button></div>
    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="cabcounters" aria-hidden="true"><span class="cc-ess" id="cabEssence"></span><span class="cc-gold" id="cabGold"></span><span id="cabSpins"></span></div>
    <div class="reels" id="reels"></div>
@@ -680,7 +753,7 @@ body.modal-open{overflow:hidden}
    <div class="log" id="log" aria-live="polite"></div>
   </aside>
  </div>
- <p class="foot">作者：賽喵喵 · 賽喵喵之拉霸防衛戰（SaiMiaoMiao: Lucky Slot Defense）— 原創致敬作品：玩法靈感來自拉霸 × 自動戰鬥防禦類型，美術、名稱與數值皆為原創。</p>
+ <p class="foot">作者：賽喵喵 · 賽喵喵之拉霸防衛戰（SaiMiaoMiao: Lucky Slot Defense）<span class="vtag">v1.0.1</span> — 原創致敬作品：玩法靈感來自拉霸 × 自動戰鬥防禦類型，美術、名稱與數值皆為原創。</p>
 </div>
 
 <!-- 手機直式底部操作列：拉霸永遠在拇指範圍，戰場吸頂同時可見 -->
@@ -692,13 +765,43 @@ body.modal-open{overflow:hidden}
  <button class="mbarbtn" id="mPauseBtn" aria-label="暫停"><img class="pix" data-icon="pause" alt=""></button>
 </div>
 
+<!-- 更新說明：開場自動顯示，關閉後可由上方「更新說明」或機台版本膠囊重開 -->
+<div class="modal show" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateTitle"><div class="sheet update-sheet">
+ <button class="update-x" id="updateClose" aria-label="關閉更新說明">✕</button>
+ <h2 id="updateTitle">更新說明</h2>
+ <p class="sub">賽喵喵之拉霸防衛戰<br>SaiMiaoMiao: Lucky Slot Defense</p>
+ <div class="update-ver"><span class="capsule">2026-12-16 · v1.0.1</span><span class="tag">最新版本</span></div>
+ <ul class="update-list">
+  <li><b>正式改名</b>：《賽喵喵之拉霸防衛戰》（SaiMiaoMiao: Lucky Slot Defense），作者署名保留。</li>
+  <li><b>每波換場景＋場景音樂</b>：草原、森林、沙漠、雪地、沼澤、夜晚城堡、火山、櫻花原野輪替，Boss 波血月魔王城；每個場景有專屬背景音樂，開場改為輕柔緩慢的暖色音樂。</li>
+  <li><b>人物怪物縮小</b>：守軍、怪物、拉霸格人物與商店／核心卡圖示都縮小留白，戰場塞得下更多單位、不壅擠（守軍上限 16 名）。</li>
+  <li><b>後排攻擊修復</b>：後排近戰會繞過隊友包抄、跨步出手，遠程會推進到射程內開火，守軍不再卡在洞口或射程外發呆；移動時武器貼手跟著身體起伏，不再抖動。</li>
+  <li><b>視窗自適應＋手機模式</b>：桌機、平板、手機橫直向都填滿不溢出；手機直式戰場吸頂＋底部拉霸操作列，觸控按鈕加大，支援全螢幕。</li>
+  <li><b>音效音量可調</b>：音效有獨立滑桿，預設 85% 更大聲，與音樂分開控制，放開滑桿會試聽一聲。</li>
+ </ul>
+ <div class="update-history" id="updateHistory" hidden>
+  <div class="update-ver old"><span class="capsule">v1.0.0 · 首發版</span></div>
+  <ul class="update-list">
+   <li><b>拉霸連線召喚</b>：3x3 拉霸只有連成一線才召喚 2 名，連線不返金、第一次必連線，三線以上 JACKPOT 召喚傳說虹光龍。</li>
+   <li><b>自動戰鬥防衛</b>：守軍自動迎敵守住水晶核心，每 5 波 Boss；牧師會治療同伴，也會以聖光攻擊。</li>
+   <li><b>養成系統</b>：三個相同自動合成升星、3 星選進化分支、吞噬最弱者、隨機詞綴、羈絆與核心。</li>
+   <li><b>精華商店</b>：打完波次得精華，波次之間買道具強化全隊，買到重複會升級。</li>
+   <li><b>原創像素美術</b>：守軍、怪物、場景道具與圖示皆為原創，武器揮砍、弓箭瞄準、施法都有動畫。</li>
+  </ul>
+ </div>
+ <div class="update-actions">
+  <button class="update-more" id="updateMore" aria-expanded="false" aria-controls="updateHistory">看完整內容</button>
+  <button class="bigbtn" id="updateOk">開始遊玩</button>
+ </div>
+</div></div>
+
 <div class="modal" id="choiceModal"><div class="sheet">
  <h2 id="choiceTitle">選擇</h2><p class="sub" id="choiceSub"></p>
  <div class="choices" id="choices"></div>
 </div></div>
 
 <div class="modal" id="helpModal"><div class="sheet">
- <h2>賽喵喵之拉霸防衛戰</h2><p class="sub">SaiMiaoMiao: Lucky Slot Defense · 玩法說明 — 運氣決定上限，策略決定下限。作者：賽喵喵</p>
+ <h2>賽喵喵之拉霸防衛戰</h2><p class="sub">SaiMiaoMiao: Lucky Slot Defense · v1.0.1 · 玩法說明 — 運氣決定上限，策略決定下限。作者：賽喵喵</p>
  <div class="helpbody">
   <ul>
    <li><b>拉霸召喚</b>：花金幣轉 3x3 拉霸，拉霸只花錢、連線不返金，金幣靠擊殺怪物與過關獲得。只有連成一線才算：橫、直、斜任一條線三個相同圖案，召喚 2 名該職業；沒連線照樣扣完整費用、不退費、不召喚，只累積保底。開局第一次拉霸必出連線，之後連續 9 次沒連線，下一次必出連線。</li>
@@ -2136,7 +2239,7 @@ function restart(){
  $("log").innerHTML="";reelEls.forEach(c=>c.classList.remove("win"));
  S.grid=["warrior","archer","mage","knight","dragon","assassin","cleric","cannon","warrior"];paintReels();
  const b=$("banner");b.style.display="flex";
- b.innerHTML="<h2>賽喵喵之拉霸防衛戰<span class='en'>SaiMiaoMiao: Lucky Slot Defense</span></h2><p>拉動拉霸、連線召喚勇者，守住水晶核心！打完波次得精華，可到商店買道具。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p><button class='bigbtn' id='startBtn'>出戰！</button>";
+ b.innerHTML="<h2>賽喵喵之拉霸防衛戰<span class='en'>SaiMiaoMiao: Lucky Slot Defense · v1.0.1</span></h2><p>拉動拉霸、連線召喚勇者，守住水晶核心！打完波次得精華，可到商店買道具。先拉幾次召喚隊伍，再出戰迎擊無盡波次。</p><button class='bigbtn' id='startBtn'>出戰！</button>";
  $("startBtn").onclick=startBattle;
  syncBgm();paintSfx(); /* 音樂/音效靜音與音量設定不隨重開重置 */
  log(ic("star")+" 新的一局開始，你有金幣 60，第一次拉霸必連線；之後只有連成一線才召喚，連線不返金，金幣靠打怪與過關賺。","gold");paintAll();
@@ -3617,6 +3720,20 @@ $("sfxVol").addEventListener("change",()=>{if(!SFX.muted&&SFX.volume>0)sfx.coin(
 paintSfx();
 $("helpBtn").onclick=()=>$("helpModal").classList.add("show");
 $("helpClose").onclick=()=>$("helpModal").classList.remove("show");
+/* 更新說明 v1.0.1：開場自動顯示（HTML 預設 .show），關閉後由 HUD 按鈕或機台版本膠囊重開 */
+const openUpdate=()=>$("updateModal").classList.add("show");
+const closeUpdate=()=>$("updateModal").classList.remove("show");
+$("updateBtn").onclick=openUpdate;
+$("cabUpdateBtn").onclick=openUpdate;
+$("updateClose").onclick=closeUpdate;
+$("updateOk").onclick=closeUpdate;
+$("updateModal").addEventListener("click",e=>{if(e.target===$("updateModal"))closeUpdate()});
+$("updateMore").onclick=e=>{
+ const h=$("updateHistory"),open=h.hidden;
+ h.hidden=!open;
+ e.currentTarget.setAttribute("aria-expanded",String(open));
+ e.currentTarget.textContent=open?"收起完整內容":"看完整內容";
+};
 $("shopBtn").onclick=openShop;
 $("shopClose").onclick=closeShop;
 $("rerollBtn").onclick=rerollShop;
@@ -3703,8 +3820,8 @@ $("leverBtn").addEventListener("touchmove",e=>e.preventDefault(),{passive:false}
 })();
 
 document.addEventListener("keydown",e=>{
- if(e.code==="Space"){e.preventDefault();if(!S.choiceOpen&&!S.shopOpen)spin()}
- if(e.key==="Escape"){if(S.shopOpen)closeShop();$("helpModal").classList.remove("show")}
+ if(e.code==="Space"){e.preventDefault();if(!S.choiceOpen&&!S.shopOpen&&!$("updateModal").classList.contains("show"))spin()}
+ if(e.key==="Escape"){if(S.shopOpen)closeShop();$("helpModal").classList.remove("show");$("updateModal").classList.remove("show")}
  if(e.key==="p"||e.key==="P")$("pauseBtn").click();
 });
 
