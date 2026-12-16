@@ -722,7 +722,9 @@ body.modal-open{overflow:hidden}
   max-width:min(196px,100%,calc((100dvh - 212px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))*.84))}
  .cell .badge{width:20px;height:20px;top:3px;right:3px;border-radius:6px}
  .cell .badge img.pix{width:14px;height:14px}
- .cell img.spr{margin-top:5px}
+ /* 手機橫式拉霸太小：格子只顯示圖式，隱藏名稱標籤，人物放大置中 */
+ .cell .n{display:none}
+ .cell img.spr{width:80%;height:80%;margin-top:0}
  .spinrow{margin-top:7px}
  #spinBtn{min-height:48px;font-size:18px;padding:8px 6px}
  .betbtn{min-height:48px}
