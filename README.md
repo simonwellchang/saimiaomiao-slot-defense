@@ -1,6 +1,6 @@
 # 賽喵喵之拉霸防衛戰
 
-**SaiMiaoMiao: Lucky Slot Defense** — v1.0.1
+**SaiMiaoMiao: Lucky Slot Defense** — v1.0.2
 
 3×3 拉霸召喚守軍、抵擋一波波怪物的網頁防衛遊戲。作者：賽喵喵。
 
