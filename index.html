@@ -3561,10 +3561,10 @@ function drawGroundProps(th){
  px(826,428,22,3,"#f3e5c3");px(862,446,20,3,"#f3e5c3");
  /* 木桶與木箱（水晶旁補給，snap 資產優先） */
  [[126,452],[150,458]].forEach(([x,y],i)=>{
-  if(drawPropAsset("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAhklEQVR4nGNkQAJ68tr/GXCASw+vMsLYcIaevPb/qnBhXHoY2la+hWtkgmmIceZlcEiqYnj05hdW7GPMCncJE06j8QBGPXnt/zKif4nW8OQ1M8RPMOfFlTUwLOpqwKr4w4cfDFvO/ma49PAqI1nOG45+QkkRPsasOBXCbEHRBNOISxNy2gMA1uRO6+XE8k0AAAAASUVORK5CYII=",x-2,y-36,30,39))return;
+  if(drawPropAsset("assets/prop-barrel.png",x-2,y-36,30,39))return;
   px(x,y-34,26,36,i?"#7a5230":"#8a6238");px(x,y-34,26,5,"#a8763e");
   px(x-2,y-26,30,5,"#4a3428");px(x-2,y-10,30,5,"#4a3428");px(x+4,y-34,4,36,"rgba(255,240,200,.25)")});
- if(!drawPropAsset("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAPCAYAAADphp8SAAAAp0lEQVR4nGPUk9f+z0AhuPTwKiMLAwMDQ1e2OtmGlE29ycDAwMDAwsDAwPDo1SeGK9deMOhoSRBtALp6JhhDR0uC4cq1FyS7KCdUkkFPXvs/E7IgsYZhcz0TuiJChuEKAgyD8BmGLxyxGoTNMEKRgdMgfC4jySCYATBXEDIUq0G4vIHPMAyDCIUFLsNQDCI2dWMzDG4QqVkEBqasfs5w6eFVRkZq5X4AQfJT33Xp/n4AAAAASUVORK5CYII=",102,476,38,34)){
+ if(!drawPropAsset("assets/prop-crate.png",102,476,38,34)){
   px(104,478,34,32,"#9a7444");px(104,478,34,5,"#b88a52");
   ctx.strokeStyle="#6e4a2c";ctx.lineWidth=4;ctx.strokeRect(106,480,30,28);
   ctx.beginPath();ctx.moveTo(106,480);ctx.lineTo(136,508);ctx.moveTo(136,480);ctx.lineTo(106,508);ctx.stroke()}
@@ -3575,14 +3575,14 @@ function drawGroundProps(th){
   gl.addColorStop(0,"rgba("+lc+","+Math.min(.85,.5*fl*(th.lanternA||1))+")");
   gl.addColorStop(1,"rgba("+lc+",0)");
   ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y-44,44,0,7);ctx.fill();
-  if(drawPropAsset("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAaCAYAAAC+aNwHAAAAqElEQVR4nGNkwAL05LX/YxO/9PAqI7oYhoCevPZ/VmZ5bPoZfv99iGEIE7GaGRgYGFiZ5TFcx4JN4ZntalgNMPG8hSHGhEUdA4NUCE5XEGcAFJzad54yAyh2wQAa8GwNAwMDA4OZkyFBA7BGI7bowgUwUiIDA2lJGS/wMtH472WigdUwGBissTBqwKgBJAKsxTo+DegZCiU768lr/9eT+07ATu3/yIYAAJuqKX9h/EnTAAAAAElFTkSuQmCC",x-17,y-62,34,94))return;
+  if(drawPropAsset("assets/prop-lantern.png",x-17,y-62,34,94))return;
   px(x-3,y-34,6,64,"#4a3428");px(x-12,y+26,24,6,"#5c3d22");
   px(x-11,y-58,22,6,"#33224a");px(x-9,y-52,18,20,"#ffd970");px(x-9,y-52,18,5,"#fff3c4");
   px(x-11,y-32,22,5,"#33224a");px(x-2,y-52,4,20,"#c9973f")});
  /* 蘑菇（草原/森林/沼澤/櫻花）與岩石 */
  if(["grass","forest","swamp","sakura"].includes(th.id))
   [[252,500],[588,462],[716,500],[420,520]].forEach(([x,y],i)=>{
-   if(drawPropAsset("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAJCAYAAADpeqZqAAAAfElEQVR4nGNkQAN68tr/0cUuPbzKiMxnQVc8W1EIXQ9DKgNEDqaZCaZhtqIQw2xFIQazze0oGsw2tzPA5GAGM8I0EAtS77+D2CRu9RHFZHQAE4OpY0T2DzEAPVAYYAZ8fnoYjrEZyESsDTg16clr/z96bAaKgqPHZmA4HwCgeTY+mvD2KQAAAABJRU5ErkJggg==",x-11,y-18,26,18))return;
+   if(drawPropAsset("assets/prop-mushroom.png",x-11,y-18,26,18))return;
    px(x,y-8,5,9,"#f3e5c3");px(x-8,y-16,21,9,i%2?"#c9403d":"#e07b2e");
    px(x-4,y-14,4,4,"#fff3c4");px(x+5,y-12,3,3,"#fff3c4")});
  if(th.id==="snow")[[252,496],[716,496]].forEach(([x,y])=>{ /* 冰晶簇 */
@@ -4532,6 +4532,29 @@ log("拉霸只花錢、連線不返金，金幣靠打死怪物與過關獲得。
 log(ic("shop")+" 打完波次得精華（一般 1、審判波 4、Boss 波 6），波次之間到商店買道具。","gold");
 paintAll();paintAuto();
 requestAnimationFrame(loop);
+</script>
+<script>
+/* 遊玩人數統計(GoatCounter,作者帳號 kalakala):與《普隆德拉的裂隙》共用
+   同一帳號,本遊戲固定記專用路徑 /slot-defense 與裂隙分開,不混數字。
+   只在正式部署站計數:http/https、非本機/區網、非 Muse 預覽、非 iframe
+   內嵌時才注入官方 count.js;本機、file:// 與預覽不注入、不灌水。
+   畫面不顯示人數,統計在背景累積,作者在 GoatCounter 後台看 /slot-defense。 */
+(function playCounter(){
+ try{
+  if(location.protocol!=="http:"&&location.protocol!=="https:")return;
+  var host=(location.hostname||"").toLowerCase();
+  if(!host)return;
+  if(/(^|\.)(localhost|local)$/.test(host))return;
+  if(/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|0\.0\.0\.0$)/.test(host))return;
+  if(host.indexOf("muse")>=0||host.indexOf("hatch")>=0)return;
+  if(window.top!==window.self)return;
+  window.goatcounter={path:"/slot-defense",title:"賽喵喵之拉霸防衛戰"};
+  var s=document.createElement("script");
+  s.setAttribute("data-goatcounter","https://kalakala.goatcounter.com/count");
+  s.async=true;s.src="https://gc.zgo.at/count.js";
+  (document.head||document.documentElement).appendChild(s);
+ }catch(e){/* 靜默失敗,不影響遊戲 */}
+})();
 </script>
 </body>
 </html>
