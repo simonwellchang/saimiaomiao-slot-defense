@@ -651,6 +651,24 @@ body.modal-open{overflow:hidden}
  border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffe9a3,#f4b83e 65%,#c9821e);
  box-shadow:0 0 8px rgba(255,200,60,.8)}
 .update-list b{color:var(--gold)}
+.update-figure{margin:2px 0 12px}
+.update-figure button{display:block;width:100%;padding:0;border:2px solid rgba(255,201,77,.55);
+ border-radius:14px;overflow:hidden;background:#2e1c47;cursor:zoom-in;
+ box-shadow:0 5px 0 rgba(0,0,0,.45)}
+.update-figure button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.update-figure img{display:block;width:100%;height:auto}
+.update-figure figcaption{text-align:center;font-size:12px;font-weight:700;color:#b9c6ee;margin-top:6px}
+.lightbox{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+ background:rgba(8,4,18,.93);
+ padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px))
+ calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(12px + env(safe-area-inset-left,0px))}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+ width:auto;height:auto;border:2px solid rgba(255,201,77,.7);border-radius:14px;cursor:zoom-out}
+.lightbox-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));
+ right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
+ border:2px solid rgba(255,201,77,.7);background:rgba(10,16,40,.85);color:#ffe9a3;
+ font-size:19px;font-weight:900;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.45);z-index:1}
 .update-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .update-more{background:rgba(10,16,40,.7);border:2px solid rgba(255,201,77,.65);color:#ffe9a3;
  border-radius:13px;font-size:15px;font-weight:800;padding:11px 22px;min-height:48px;
@@ -747,6 +765,8 @@ body.modal-open{overflow:hidden}
  .update-list{font-size:12.5px;line-height:1.55}
  .update-list li{padding:3px 0 3px 20px}
  .update-list li::before{top:11px}
+ .update-figure{margin-bottom:8px}
+ .update-figure img{max-height:40vh;max-height:40dvh;object-fit:contain}
  .update-actions{position:sticky;bottom:-14px;margin-top:12px;padding:10px 0 4px;
   background:linear-gradient(180deg,rgba(22,34,74,0),#1a1c42 38%)}
 }
@@ -905,6 +925,12 @@ body.modal-open{overflow:hidden}
  <h2 id="updateTitle">更新說明</h2>
  <p class="sub">賽喵喵之拉霸防衛戰<br>SaiMiaoMiao: Lucky Slot Defense</p>
  <div class="update-ver"><span class="capsule">2026-12-16 · v1.0.3</span><span class="tag">最新版本</span></div>
+ <figure class="update-figure">
+  <button type="button" data-lightbox="assets/eight-new-monsters.png" data-lightbox-label="v1.0.3 八種新怪物一覽圖（放大）" aria-label="放大查看 v1.0.3 八種新怪物一覽圖">
+   <img src="assets/eight-new-monsters.png" width="1200" height="760" alt="v1.0.3 八種新怪物：毒蘑菇（第2波，中毒＋死亡毒霧）、骷髏弓手（第3波，穿透箭）、冰霜狼（第4波，快速＋冰牙緩速）、翼石像鬼（第6波，飛行俯衝＋石皮減傷）、暗影刺客（第7波，瞬移突進＋暴擊）、沼澤巨鱷（第8波，巨顎暈眩）、熔岩龜（第11波，熔岩甲殼反彈）、機械傀儡（第13波，炮擊＋護盾＋自爆）">
+  </button>
+  <figcaption>v1.0.3 新怪物一覽 · 點圖放大</figcaption>
+ </figure>
  <ul class="update-list">
   <li><b>新增 8 種怪物</b>：第 2 波毒蘑菇（中毒＋死亡毒霧）、第 3 波骷髏弓手（穿透箭）、第 4 波冰霜狼（快速＋冰牙緩速）、第 6 波翼石像鬼（飛行俯衝）、第 7 波暗影刺客（瞬移突進＋暴擊）、第 8 波沼澤巨鱷（巨顎暈眩）、第 11 波熔岩龜（熔岩甲殼反彈火焰）、第 13 波機械傀儡（炮擊＋再生護盾＋死亡自爆）。登場波次戰報會介紹，之後混入隨機波次。</li>
   <li><b>指定職業卷價格</b>：單格卷精華 1、雙格卷精華 3，商店常駐販售；拉霸前取消全額退精華。</li>
@@ -940,6 +966,10 @@ body.modal-open{overflow:hidden}
   <button class="bigbtn" id="updateOk">開始遊玩</button>
  </div>
 </div></div>
+<div class="lightbox" id="updateLightbox" role="dialog" aria-modal="true" aria-label="放大圖">
+ <button class="lightbox-x" id="updateLightboxClose" aria-label="關閉放大圖">✕</button>
+ <img id="lightboxImg" src="assets/eight-new-monsters.png" alt="">
+</div>
 
 <div class="modal" id="choiceModal"><div class="sheet">
  <h2 id="choiceTitle">選擇</h2><p class="sub" id="choiceSub"></p>
@@ -956,6 +986,14 @@ body.modal-open{overflow:hidden}
    <li><b>每波換場地</b>：戰場每回合都會變化，依序輪替草原、森林、沙漠、雪地、沼澤、夜晚城堡、火山、櫻花原野，天色、日月、樹木與地面都不同；每 5 波 Boss 固定在血月「魔王城」決戰。</li>
    <li><b>新怪物</b>：第 2 波起陸續登場——毒蘑菇（中毒＋死亡毒霧）、骷髏弓手（穿透箭）、冰霜狼（快速＋冰牙緩速）、翼石像鬼（飛行俯衝）、暗影刺客（瞬移突進＋暴擊）、沼澤巨鱷（巨顎暈眩）、熔岩龜（熔岩甲殼反彈火焰）、機械傀儡（炮擊＋再生護盾＋死亡自爆）。登場波次戰報會介紹，之後混入隨機波次。</li>
    <li><b>合成升星</b>：三個相同職業、相同星級自動合成升一星（最高 5 星）。升到 3 星時可選進化分支，改變戰鬥方式。</li>
+  </ul>
+  <figure class="update-figure">
+   <button type="button" data-lightbox="assets/fifteen-branches.png" data-lightbox-label="15 個進化分支造型一覽圖（放大）" aria-label="放大查看 15 個進化分支造型一覽圖">
+    <img src="assets/fifteen-branches.png" width="1080" height="1420" loading="lazy" alt="15 個進化分支造型，升星進化時二選一：戰士→狂戰士（攻擊+70%，血越低攻速越快）／聖騎士（生命+80%，攻擊治療同伴）；弓箭手→狙擊手（射程大增，必定暴擊）／遊俠（攻速+80%，箭矢穿透）；法師→炎術師（爆炸範圍+70%）／霜術師（攻擊緩速45%）；騎士→守護者（減傷65%，嘲諷敵人）／槍騎士（攻擊+90%，附擊退）；刺客→影舞者（暴擊傷害翻倍）／毒刃（疊加劇毒掉血）；祭司→先知（治療+80%，同治兩人）／戰鬥祭司（全額攻擊，同時治療全隊）；炮手→迫擊炮（爆炸範圍+80%）／連發炮（攻速+120% 連射）；虹光龍→稜光龍王（全屬性+50%，彩虹爆裂）">
+   </button>
+   <figcaption>15 個進化分支造型 · 升星進化時二選一 · 點圖放大</figcaption>
+  </figure>
+  <ul>
    <li><b>吞噬</b>：點選一名守軍，按「吞噬最弱者」，吃掉場上最弱的同伴，永久提升攻擊與生命。沒有廢單位，只有養分。</li>
    <li><b>隨機詞綴</b>：每次召喚隨機獲得詞綴（疾風、巨力、吸血、暴擊…），同職業也能養出不同流派。</li>
    <li><b>羈絆與核心</b>：湊齊同定位人數觸發羈絆加成；每過 3 波可選一個核心強化全隊，組出你的流派。</li>
@@ -3857,20 +3895,8 @@ function drawWeapon(actor,kind,gx,gy,dir,scale,color){
    rct(65*s,-5*s,10*s,10*s,"rgba(255,240,180,.95)");
    rct(44*s,-6*s,12*s,12*s,"rgba(255,243,196,.95)")}
  }else if(kind==="bite"){
-  /* 巨顎咬合：上下顎張開再咬下（冰霜狼/巨鱷/熔岩龜共用，顏色隨怪） */
-  const open=prog<0?.32:prog<.42?lerp(.32,.85,prog/.42)
-   :prog<.58?lerp(.85,.05,(prog-.42)/.16):lerp(.05,.32,(prog-.58)/.42);
-  const jaw=(sign)=>{
-   ctx.save();ctx.rotate(sign*open);
-   ctx.fillStyle=color;ctx.beginPath();
-   ctx.moveTo(-6*s,0);ctx.lineTo(38*s,-3*s);ctx.lineTo(46*s,sign*4*s);
-   ctx.lineTo(8*s,sign*9*s);ctx.lineTo(-6*s,sign*7*s);ctx.closePath();ctx.fill();
-   ctx.fillStyle="#ffffff";
-   for(let i=0;i<4;i++){const tx=(10+i*9)*s;
-    tri(tx,sign*6*s,tx+5*s,sign*6*s,tx+2.5*s,sign*13*s,"#ffffff")}
-   ctx.restore()};
-  jaw(-1);jaw(1);
-  circ(-4*s,0,6*s,color);
+  /* 咬擊不另外畫嘴巴覆蓋（冰霜狼/巨鱷/熔岩龜）：用原本 sprite 就好，
+     攻擊動作靠 drawEnemy 的撲咬位移（lunge）＋上下 bob 表現。 */
  }else if(kind==="claw"){
   /* 翼石像鬼利爪：三道爪痕揮下 */
   let ang=prog<0?.3:prog<.38?lerp(.3,-.9,prog/.38)
@@ -3998,10 +4024,13 @@ function drawEnemy(e){
   :e.kind==="gargwing"?2.35:e.kind==="lavaturtle"?2.9:e.kind==="frostwolf"?2.5
   :e.kind==="swampgator"?2.7:e.kind==="poisoncap"?2.6:2.75;
  const eprog=e.atkAnim>0?1-e.atkAnim/(e.atkDur||.42):-1;
- const elunge=eprog>=0&&!d.ranged?Math.sin(Math.min(1,eprog)*Math.PI)*7:0;
+ /* 咬擊怪（冰霜狼/巨鱷/熔岩龜）沒有嘴巴覆蓋，撲咬位移加大＋下沉，
+    用原本 sprite 的撲咬動作表現攻擊 */
+ const bitePounce=d.weapon==="bite"&&eprog>=0?Math.sin(Math.min(1,eprog)*Math.PI):0;
+ const elunge=eprog>=0&&!d.ranged?Math.sin(Math.min(1,eprog)*Math.PI)*(d.weapon==="bite"?13:7):0;
  const foot=d.boss?34:28;
  /* 同守軍：錨點取整，怪物武器（劍/斧/錘/棍/弓/杖）不逐格抖動 */
- const x=Math.round(e.x-elunge),y=Math.round(e.y+foot-bob);
+ const x=Math.round(e.x-elunge),y=Math.round(e.y+foot-bob+bitePounce*3);
  /* 腳底影子貼地面；飛行怪（洞窟蝠）影子投影到下方地面、較淡較小，
     一眼看出牠在飛、不是站在天空上 */
  ctx.fillStyle=d.fly?"rgba(20,20,30,.22)":"rgba(20,20,30,.32)";ctx.beginPath();
@@ -4366,6 +4395,21 @@ $("updateMore").onclick=e=>{
  e.currentTarget.setAttribute("aria-expanded",String(open));
  e.currentTarget.textContent=open?"收起完整內容":"看完整內容";
 };
+/* 合成圖（更新說明新怪物／玩法說明進化分支）：點圖全螢幕放大，
+   再點圖／背景／✕／Esc 關閉（不連帶關底下的彈窗） */
+const lightbox=$("updateLightbox"),lightboxImg=$("lightboxImg");
+document.querySelectorAll("[data-lightbox]").forEach(btn=>btn.onclick=()=>{
+ lightboxImg.src=btn.dataset.lightbox;
+ lightboxImg.alt=btn.querySelector("img").alt;
+ lightbox.setAttribute("aria-label",btn.dataset.lightboxLabel||"放大圖");
+ lightbox.classList.add("show");
+});
+const closeLightbox=()=>lightbox.classList.remove("show");
+$("updateLightboxClose").onclick=closeLightbox;
+lightbox.addEventListener("click",e=>{if(e.target===lightbox||e.target.tagName==="IMG")closeLightbox()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&lightbox.classList.contains("show")){e.stopImmediatePropagation();closeLightbox()}
+},true);
 $("shopBtn").onclick=openShop;
 $("shopClose").onclick=closeShop;
 $("rerollBtn").onclick=rerollShop;
