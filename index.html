@@ -11,6 +11,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2b173d">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="拉霸防衛戰">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4556,6 +4558,25 @@ requestAnimationFrame(loop);
   s.setAttribute("data-goatcounter","https://kalakala.goatcounter.com/count");
   s.async=true;s.src="https://gc.zgo.at/count.js";
   (document.head||document.documentElement).appendChild(s);
+ }catch(e){/* 靜默失敗,不影響遊戲 */}
+})();
+</script>
+<script>
+/* PWA:只在正式部署站(https/http、非本機/區網、非 Muse 預覽、非 iframe 內嵌)
+   才註冊 sw.js;本機、file:// 與預覽不註冊,失敗靜默,不影響遊戲。 */
+(function pwa(){
+ try{
+  if(!('serviceWorker' in navigator))return;
+  if(location.protocol!=="https:"&&location.protocol!=="http:")return;
+  var host=(location.hostname||"").toLowerCase();
+  if(!host)return;
+  if(/(^|\.)(localhost|local)$/.test(host))return;
+  if(/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|0\.0\.0\.0$)/.test(host))return;
+  if(host.indexOf("muse")>=0||host.indexOf("hatch")>=0)return;
+  if(window.top!==window.self)return;
+  window.addEventListener("load",function(){
+   navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
  }catch(e){/* 靜默失敗,不影響遊戲 */}
 })();
 </script>

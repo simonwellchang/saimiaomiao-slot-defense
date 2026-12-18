@@ -17,7 +17,7 @@ v1.0.3 更新：新增 8 種怪物（毒蘑菇、骷髏弓手、冰霜狼、翼�
 ## 上傳到 GitHub
 
 1. 在 GitHub 建立新的 repository（例如 `saimiao-slot-defense`）。
-2. 把本資料夾內所有檔案上傳到 repository 根目錄。**注意：`index.html` 以相對路徑連結 favicon，下列 6 個檔案必須和 `index.html` 一起放在根目錄，缺一不可：`favicon.ico`、`favicon-16x16.png`、`favicon-32x32.png`、`android-chrome-192x192.png`、`android-chrome-512x512.png`、`apple-touch-icon.png`；其餘為 `assets/`、`render.yaml`、`README.md`、`LICENSES.txt`。**
+2. 把本資料夾內所有檔案上傳到 repository 根目錄。**注意：`index.html` 以相對路徑連結 favicon，下列 6 個檔案必須和 `index.html` 一起放在根目錄，缺一不可：`favicon.ico`、`favicon-16x16.png`、`favicon-32x32.png`、`android-chrome-192x192.png`、`android-chrome-512x512.png`、`apple-touch-icon.png`；PWA 檔案 `manifest.webmanifest`、`sw.js` 也必須和 `index.html` 同層放在根目錄，否則無法安裝；其餘為 `assets/`、`render.yaml`、`README.md`、`LICENSES.txt`。**
    - 網頁上傳：repo 頁面 **Add file → Upload files**，把檔案和 `assets` 資料夾一起拖進去，Commit。
    - 或用 git：`git init && git add . && git commit -m "SaiMiaoMiao Lucky Slot Defense" && git branch -M main && git remote add origin <你的 repo 網址> && git push -u origin main`
 3. 之後更新遊戲：覆蓋 `index.html`（有新素材時連 `assets/` 一起覆蓋；favicon 檔案若已在根目錄不用重傳）再 Commit 即可。
